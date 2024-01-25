@@ -8,7 +8,7 @@
   <summary>Table of Contents</summary>
   <ol>
     <li>
-      <a href="#about-the-project">Installation instructions</a>
+      <a href="#installation-instructions">Installation instructions</a>
     </li>
     <li>
       <a href="#getting-started">Data sources</a>
@@ -28,3 +28,23 @@
     </li>
   </ol>
 </details>
+
+<!-- INSTALLATION INSTRUCTIONS -->
+## Installation instructions
+
+Clone the github repostory by running the following command in a terminal.
+```
+git clone https://github.com/sgrayner/EDA-Manufacturing.git
+```
+
+<!-- DATA SOURCES -->
+## Data sources
+
+- Orders table - Azure SQL Database
+- Products table - Imported from csv
+- Stores table - Azure blob storage
+- Customers table - Imported and combined from csv files in a zip folder
+
+<!-- DATABASE MODEL -->
+## Database model
+![Power BI model](Power_BI_model.png)
