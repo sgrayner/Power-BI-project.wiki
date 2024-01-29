@@ -96,37 +96,32 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
 ## List of measures and calculated columns
 
 - ```Total Customers = DISTINCTCOUNT(Orders[User ID])```
-- ```Total Orders = COUNT(Orders[Order Time])```
+- ```Total Orders = COUNT(Orders[User ID])```
 - ```Total Quantity = SUM(Orders[Product Quantity])```
 - ```Total Profit = SUMX(Orders, Orders[Product Quantity] * (RELATED(Products[sale_price]) - RELATED(Products[cost_price])))```
 - ```Total Revenue = SUMX(Orders, Orders[Product Quantity] * RELATED(Products[sale_price]))```
 
-
-- ```Profit YTD = CALCULATE([Total Profit], Dates[Year] == YEAR(TODAY()))```
-- ```Revenue YTD = CALCULATE([Total Revenue], Dates[Year] == YEAR(TODAY()))```
+- ```Profit YTD = TOTALYTD([Total Profit], 'Dates'[Date])```
+- ```Revenue YTD = TOTALYTD([Total Revenue], Dates[Date])```
 
 - ```Profit per Order = [Total Profit]/[Total Orders]```
-- ```Revenue per Customer = [Total Revenue] / [Total Customers]```
+- ```Revenue per Customer = [Total Revenue]/[Total Customers]```
 
-
-- ```Product category selection = IF(ISFILTERED(Products[category]), CONCATENATEX(VALUES(Products[category]), Products[category], ", "), "All selected")```
-- ```Country selection = IF(ISFILTERED(dim_stores[country]), CONCATENATEX(VALUES(dim_stores[country]), dim_stores[country], ", "), "All selected")```
-
+- ```Product category selection = IF(ISFILTERED(Products[Category]), CONCATENATEX(VALUES(Products[Category]), Products[Category], ", "), "All selected")```
+- ```Country selection = IF(ISFILTERED(Stores[Country]), CONCATENATEX(VALUES(Stores[Country]), Stores[Country], ", "), "All selected")```
+- ```Country region selection = IF(ISFILTERED(Stores[Country Region]), CONCATENATEX(VALUES(Stores[Country Region]), Stores[Country Region], ", "), "All selected")```
 
 - ```Previous Quarter Orders = CALCULATE([Total Orders], PREVIOUSQUARTER(Dates[Date]))```
 - ```Previous Quarter Profit = CALCULATE([Total Profit], PREVIOUSQUARTER(Dates[Date]))```
 - ```Previous Quarter Revenue = CALCULATE([Total Revenue], PREVIOUSQUARTER(Dates[Date]))```
 
-
-- ```Current Quarter Orders = CALCULATE([Total Orders], DATESINPERIOD(Dates[Date], STARTOFQUARTER(Dates[Date]), 1, QUARTER))```
-- ```Current Quarter Profits = CALCULATE([Total Profit], DATESINPERIOD(Dates[Date], STARTOFQUARTER(Dates[Date]), 1, QUARTER))```
-- ```Current Quarter Revenue = CALCULATE([Total Revenue], DATESINPERIOD(Dates[Date], STARTOFQUARTER(Dates[Date]), 1, QUARTER))```
-
+- ```Current Quarter Orders = CALCULATE([Total Orders], DATESQTD(Dates[Date]))```
+- ```Current Quarter Profits = CALCULATE([Total Profit], DATESQTD(Dates[Date]))```
+- ```Current Quarter Revenue = CALCULATE([Total Revenue], DATESQTD(Dates[Date]))```
 
 - ```5% Orders target = 1.05 * [Previous Quarter Orders]```
 - ```5% Profit target = 1.05 * [Previous Quarter Profit]```
 - ```5% Revenue target = 1.05 * [Previous Quarter Revenue]```
-
 
 - ```10% Orders target = 1.1 * [Current Quarter Orders]```
 - ```10% Profit target = 1.1 * [Current Quarter Profits]```
@@ -135,8 +130,25 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
 - ```20% Profit target =
   VAR CurrentYearProfit = [Profit YTD]
   VAR PreviousYearProfit = CALCULATE([Profit YTD], DATEADD(Dates[Date], -1, YEAR))
-  VAR TargetGrowth = 0.2
   RETURN
-  IF(ISBLANK(PreviousYearProfit), BLANK(), PreviousYearProfit * (1 + TargetGrowth))```
+  IF(ISBLANK(PreviousYearProfit), BLANK(), PreviousYearProfit*1.2)```
 
-- ```20% Revenue target =
+- ```20% Revenue target = 
+  VAR PreviousYearRevenue = CALCULATE([Revenue YTD], SAMEPERIODLASTYEAR(Dates[Date]))
+  RETURN
+  IF(ISBLANK(PreviousYearRevenue), BLANK(), PreviousYearRevenue*1.2)```
+
+- ```Top Revenue Customer Name = 
+  CALCULATE(
+  VALUES('Customers'[Full Name]),
+  TOPN(1, 'Customers', [Revenue per Customer], DESC))```
+
+- ```Top Customer Revenue = 
+  CALCULATE(
+  SUMX('Orders', 'Orders'[Product Quantity] * RELATED('Products'[Sale Price])),
+  TOPN(1, 'Customers', [Revenue per Customer], DESC))```
+
+- ```Top Customer Orders = 
+  CALCULATE(
+  COUNT('Orders'[User ID]),
+  TOPN(1, 'Customers', [Revenue per Customer], DESC))```
