@@ -29,6 +29,7 @@
   </ol>
 </details>
 
+***
 <!-- INSTALLATION INSTRUCTIONS -->
 ## Installation instructions
 
@@ -37,6 +38,7 @@ Clone the github repostory by running the following command in a terminal.
 git clone https://github.com/sgrayner/EDA-Manufacturing.git
 ```
 
+***
 <!-- DATA SOURCES -->
 ## Data sources
 
@@ -45,10 +47,13 @@ git clone https://github.com/sgrayner/EDA-Manufacturing.git
 - Stores table - Azure blob storage
 - Customers table - Imported and combined from csv files in a zip folder
 
+***
 <!-- DATABASE MODEL -->
 ## Database model
+
 ![Power BI model](Power_BI_model.png)
 
+***
 <!-- TABLE TRANSFORMATIONS -->
 ## Table Transformations
 
@@ -92,6 +97,7 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
 - Created columns for time measures, using ```MONTH```, ```QUARTER```, ```YEAR```, ```STARTOFMONTH```, ```STARTOFQUARTER```, ```STARTOFYEAR``` and ```WEEKDAY```.
 - Created a date hierarchy including \[Start of Year\], \[Start of Quarter\], \[Start of Month\], \[Start of Week\], \[Date\]
 
+***
 <!-- LIST OF MEASURES -->
 ## List of measures
 
@@ -153,34 +159,83 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
   COUNT('Orders'[User ID]),
   TOPN(1, 'Customers', [Revenue per Customer], DESC))```
 
+***
 <!-- REPORT VISUALS -->
 ## Report visuals
 
-### Navigation bar
+**Navigation bar**
 
-**Buttons:**
+The navigation bar provides page navigation buttons to move between the pages: 'Executive Summary', 'Customer Detail', 'Product Detail' and 'Stores Map'. The 'Product Detail' page also contains a filter button which uses bookmark states to bring a filter pane onto the screen to allow the user to filter the page by country and product category. The 'Stores Drillthrough' page which is accessed from the 'Stores Map' page also contains a back button to allow the user to return back to the 'Stores Map' page.
 
-Executive Summary button 
+**Executive Summary**
 
-Customer Detail button
+- Headline card visuals highlighting total revenue, total profit and total customer orders.
+- Donut charts breaking down revenue by country and store type.
+- Line chart showing total revenue over a time hierarchy. Drill down capabilities through years, quarters and months.
+- Bar chart of customer orders by product category.
+- Key performance indicators for profit, revenue and customer orders over quarters. With a target of a 5% increase on the previous quarter.
+- Table showing top 10 products by quantity sold.
+- Interactions adjusted so that the bar chart and the table visuals do not filter the card visuals or KPIs.
 
-Product Detail button
+<img align="left" src="Top10_table_setup.png" alt="Top 10 table setup" width="500"/>
+<img align="left" src="KPI_setup.png" alt="KPI setup" width="400"/> <br><br>
 
-Stores Map button
 
-Back button
+![Executive Summary page](Exec_summary_page.png)
 
-Filter button (this button brings up a slicer pane on the customer detail page)
+**Customer Detail**
 
-### Executive Summary page
+- Headline card visuals highlighting the number of unique customers and the average revenue from each customer.
+- Donut chart showing the proportions of sales in the United Kingdom, United States and Germany.
+- Donut chart showing the numbers of customers purchasing within each product category.
+- Line chart showing the number of customers on the y-axis against a time hierarchy on the x-axis. Drill down capabilities through years, quarters and months.
+- 10 period forecast added to the line chart.
+- Table of top 20 customers by revenue, showing full name, revenue and quantity of products ordered. Data bars added to revenue column.
+- Set of three card visual showing the name, revenue and number of orders of the top customer by revenue.
+- Data slicer allowing user to scroll through different years.
+- Table visual does not filter other visuals.
+- Product category donut chart does not filter the line chart.
+- Product category donut chart cross filters with the country donut chart.
 
-**Card visuals**
-Showing total revenue, total profit and total orders.
+<img align="left" src="Line_chart_setup.png" alt="Line chart setup" width="400"/>
+<img align="left" src="Table_setup.png" alt="Table setup" width="500"/> <br><br>
 
-**Line chart**
 
-**x-axis:** Start of Year hierarchy (Start of Year, Start of Quarter, Start of Month)
-**y-axis:** Total Revenue
-**Other features:** Trend line
+![Customer Detail page](Customer_detail_page.png)
 
-**
+**Product Detail**
+
+- Gauge visuals showing current quarter performance of customer orders, revenue and profit against a target of a 10% increase from the previous quarter.
+- Area chart showing the revenue from the different categories of products over time.
+- Table of top 10 products by revenue. Including product description, revenue, number of customers, number of orders and profit per order.
+- Scatter graph of total quantity vs profit per item. Points are categorised by product category.
+- Created a slicer panel containing slicers for filtering by product category and by country. The panel can be opened and closed by action buttons which operate using bookmarks.
+- Added card visuals showing the current category and country filter selected from the slicer panel.
+- The scatter graph and table do not filter any other visuals on the page.
+
+<img align="left" src="Product_slicer_open.png" alt="Product slicer open" width="400"/> <br><br>
+
+![Product Detail page](Product_slicer_closed.png)
+
+
+**Stores Map**
+
+- Map visual showing locations of stores. Drill down capabiities through region, country, country region and store code. Year-to-date profit shown as a tooltip for each location.
+- Slicer to filter by country. Select all option is enabled.
+- Ability to drill through to the **Stores Drillthrough** page showing visuals for the selected country or country region.
+
+**Stores Drillthrough**
+
+- Table of top 5 products by revenue showing product description, year-to-date profit, total orders and total revenue.
+- Column chart showing total orders by product category.
+- Gauges for year-to-date profit and revenue against a target of a 20% year-on-year increase.
+- Card visuals showing the currently selected store and country region the store is located in.
+
+**Stores tooltip page**
+
+- Gauge visual showing the year-to-date profit for a selected region, country or country region.
+
+<img align="left" src="Stores_map_visual.png" alt="Stores map visual" width="400"/> <br><br>
+<img align="left" src="Drillthrough.png" alt="Stores drillthrough page" width="400"/> <br><br>
+
+![Tooltip page](Tooltip.png)
