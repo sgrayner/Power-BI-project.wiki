@@ -92,8 +92,8 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
 - Created columns for time measures, using ```MONTH```, ```QUARTER```, ```YEAR```, ```STARTOFMONTH```, ```STARTOFQUARTER```, ```STARTOFYEAR``` and ```WEEKDAY```.
 - Created a date hierarchy including \[Start of Year\], \[Start of Quarter\], \[Start of Month\], \[Start of Week\], \[Date\]
 
-<!-- LIST OF MEASURES AND CALCULATED COLUMNS -->
-## List of measures and calculated columns
+<!-- LIST OF MEASURES -->
+## List of measures
 
 - ```Total Customers = DISTINCTCOUNT(Orders[User ID])```
 - ```Total Orders = COUNT(Orders[User ID])```
@@ -152,3 +152,35 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
   CALCULATE(
   COUNT('Orders'[User ID]),
   TOPN(1, 'Customers', [Revenue per Customer], DESC))```
+
+<!-- REPORT VISUALS -->
+## Report visuals
+
+### Navigation bar
+
+**Buttons:**
+
+Executive Summary button 
+
+Customer Detail button
+
+Product Detail button
+
+Stores Map button
+
+Back button
+
+Filter button (this button brings up a slicer pane on the customer detail page)
+
+### Executive Summary page
+
+**Card visuals**
+Showing total revenue, total profit and total orders.
+
+**Line chart**
+
+**x-axis:** Start of Year hierarchy (Start of Year, Start of Quarter, Start of Month)
+**y-axis:** Total Revenue
+**Other features:** Trend line
+
+**
