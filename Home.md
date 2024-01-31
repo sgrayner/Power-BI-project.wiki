@@ -52,7 +52,7 @@ git clone https://github.com/sgrayner/EDA-Manufacturing.git
 <!-- DATABASE MODEL -->
 ## Database model
 
-![Power BI model](Power_BI_model.png)
+![Model view](https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Power_BI_model.png)
 
 ***
 <!-- TABLE TRANSFORMATIONS -->
@@ -180,11 +180,11 @@ The navigation bar provides page navigation buttons to move between the pages: '
 - Table showing top 10 products by quantity sold.
 - Interactions adjusted so that the bar chart and the table visuals do not filter the card visuals or KPIs.
 
-<img align="left" src="Top10_table_setup.png" alt="Top 10 table setup" width="500"/>
-<img align="left" src="KPI_setup.png" alt="KPI setup" width="400"/> <br><br>
+<img align="left" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Top10_table_setup.png" alt="Top 10 table setup" width="500"/>
+<img align="left" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/KPI_setup.png" alt="KPI setup" width="400"/> <br><br>
 
 
-![Executive Summary page](Exec_summary_page.png)
+![Executive Summary page](https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Executive_summary_page.png)
 
 <!-- CUSTOMER DETAIL -->
 ### **Customer Detail**
@@ -201,15 +201,16 @@ The navigation bar provides page navigation buttons to move between the pages: '
 - Product category donut chart does not filter the line chart.
 - Product category donut chart cross filters with the country donut chart.
 
-<img align="left" src="Line_chart_setup.png" alt="Line chart setup" width="400"/>
-<img align="left" src="Table_setup.png" alt="Table setup" width="500"/> <br><br>
+<img align="left" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Line_chart_setup.png" alt="Line chart setup" width="400"/>
+<img align="left" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Table_setup.png" alt="Table setup" width="500"/> <br><br>
 
 
-![Customer Detail page](Customer_detail_page.png)
+![Customer Detail page](https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Customer_detail_page.png)
 
 <!-- PRODUCT DETAIL -->
 ### **Product Detail**
 
+<img align="right" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Product_slicer_open.png" alt="Product slicer open" width="300"/> <br><br>
 - Gauge visuals showing current quarter performance of customer orders, revenue and profit against a target of a 10% increase from the previous quarter.
 - Area chart showing the revenue from the different categories of products over time.
 - Table of top 10 products by revenue. Including product description, revenue, number of customers, number of orders and profit per order.
@@ -218,9 +219,7 @@ The navigation bar provides page navigation buttons to move between the pages: '
 - Added card visuals showing the current category and country filter selected from the slicer panel.
 - The scatter graph and table do not filter any other visuals on the page.
 
-<img align="left" src="Product_slicer_open.png" alt="Product slicer open" width="400"/> <br><br>
-
-![Product Detail page](Product_slicer_closed.png)
+![Product Detail page](https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Product_detail_page.png)
 
 <!-- STORES MAP -->
 ### **Stores Map**
@@ -228,6 +227,8 @@ The navigation bar provides page navigation buttons to move between the pages: '
 - Map visual showing locations of stores. Drill down capabiities through region, country, country region and store code. Year-to-date profit shown as a tooltip for each location.
 - Slicer to filter by country. Select all option is enabled.
 - Ability to drill through to the **Stores Drillthrough** page showing visuals for the selected country or country region.
+
+![Stores Map page](https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Stores_map_visual.png)
 
 <!-- STORES DRILLTHROUGH -->
 ### **Stores Drillthrough**
@@ -237,12 +238,11 @@ The navigation bar provides page navigation buttons to move between the pages: '
 - Gauges for year-to-date profit and revenue against a target of a 20% year-on-year increase.
 - Card visuals showing the currently selected store and country region the store is located in.
 
+![Stores Drillthrough page](https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Stores_drillthrough_page.png)
+
 <!-- STORES TOOLTIP -->
 ### **Stores tooltip page**
 
 - Gauge visual showing the year-to-date profit for a selected region, country or country region.
 
-<img align="left" src="Stores_map_visual.png" alt="Stores map visual" width="400"/> <br><br>
-<img align="left" src="Drillthrough.png" alt="Stores drillthrough page" width="400"/> <br><br>
-
-![Tooltip page](Tooltip.png)
+![Stores Tooltip](https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Tooltip_page.png)
