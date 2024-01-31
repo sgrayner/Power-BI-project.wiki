@@ -11,19 +11,20 @@
       <a href="#installation-instructions">Installation instructions</a>
     </li>
     <li>
-      <a href="#getting-started">Data sources</a>
+      <a href="#data-sources">Data sources</a>
     </li>
-    <li><a href="#usage">Database model image</a></li>
-    <li><a href="#roadmap">Table transformations</a></li>
-    <li><a href="#contributing">List of measures</a></li>
-    <li><a href="#license">Visualisation settings</a>
+    <li><a href="#database-model">Database model</a></li>
+    <li><a href="#table-transformations">Table transformations</a></li>
+    <li><a href="#list-of-measures">List of measures</a></li>
+    <li><a href="#report-visuals">Report visuals</a>
         <ul>
-        <li><a href="#built-with">Navigation bar</a></li>
-        <li><a href="#built-with">Executive Summary page</a></li>
-        <li><a href="#built-with">Customer Detail page</a></li>
-        <li><a href="#built-with">Product Detail page</a></li>
-        <li><a href="#built-with">Stores Map page</a></li>
-        <li><a href="#built-with">Stores Drillthrough page</a></li>
+        <li><a href="#navigation-bar">Navigation bar</a></li>
+        <li><a href="#executive-summary">Executive Summary page</a></li>
+        <li><a href="#customer-detail">Customer Detail page</a></li>
+        <li><a href="#product-detail">Product Detail page</a></li>
+        <li><a href="#stores-map">Stores Map page</a></li>
+        <li><a href="#stores-drillthrough">Stores Drillthrough page</a></li>
+        <li><a href="#stores-tooltip">Stores Tooltip page</a></li>
         </ul>
     </li>
   </ol>
@@ -57,14 +58,14 @@ git clone https://github.com/sgrayner/EDA-Manufacturing.git
 <!-- TABLE TRANSFORMATIONS -->
 ## Table Transformations
 
-**Orders table:**
+### **Orders table:**
 
 - Removed \[card number\] column to protect customer privacy.
 - Split datetime columns into separate date and time columns.
 - Removed rows missing an \[order date\] value.
 
 
-**Products table:**
+### **Products table:**
 
 - Removed duplicate \[product code\] entries.
 - Cleaned the \[weight\] column by splitting numbers and units, replacing blanks and error values and converting all weights to kg using 
@@ -72,12 +73,12 @@ git clone https://github.com/sgrayner/EDA-Manufacturing.git
 Weight (kg) = IF(Products[Units] <> "kg", Products[Weight]/1000, Products[Weight])
 ```
 
-**Customers table:**
+### **Customers table:**
 
 - Combined the \[First Name\] and \[Last Name\] columns together to create the \[Full Name\] column.
 - Removed the \[source.name\] column.
 
-**Stores table:***
+### **Stores table:**
 
 - Replaced erroneous values in the \[Region\] column.
 - Created new columns named \[Country\] and \[Geography\] using:
@@ -88,7 +89,7 @@ Geography = dim_stores[Country Region] & ", " & dim_stores[Country]
 ```
 - Created a geography hierarchy including \[Region\], \[Country\], \[Country Region\]
 
-**Dates table:**
+### **Dates table:**
 
 - Created a date table ranging from the start of the year of the first order to the end of the year of the last shipment using:
 ``` 
@@ -163,11 +164,13 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
 <!-- REPORT VISUALS -->
 ## Report visuals
 
-**Navigation bar**
+<!-- NAVIGATION BAR -->
+### **Navigation bar**
 
 The navigation bar provides page navigation buttons to move between the pages: 'Executive Summary', 'Customer Detail', 'Product Detail' and 'Stores Map'. The 'Product Detail' page also contains a filter button which uses bookmark states to bring a filter pane onto the screen to allow the user to filter the page by country and product category. The 'Stores Drillthrough' page which is accessed from the 'Stores Map' page also contains a back button to allow the user to return back to the 'Stores Map' page.
 
-**Executive Summary**
+<!-- EXECUTIVE SUMMARY -->
+### **Executive Summary**
 
 - Headline card visuals highlighting total revenue, total profit and total customer orders.
 - Donut charts breaking down revenue by country and store type.
@@ -183,7 +186,8 @@ The navigation bar provides page navigation buttons to move between the pages: '
 
 ![Executive Summary page](Exec_summary_page.png)
 
-**Customer Detail**
+<!-- CUSTOMER DETAIL -->
+### **Customer Detail**
 
 - Headline card visuals highlighting the number of unique customers and the average revenue from each customer.
 - Donut chart showing the proportions of sales in the United Kingdom, United States and Germany.
@@ -203,7 +207,8 @@ The navigation bar provides page navigation buttons to move between the pages: '
 
 ![Customer Detail page](Customer_detail_page.png)
 
-**Product Detail**
+<!-- PRODUCT DETAIL -->
+### **Product Detail**
 
 - Gauge visuals showing current quarter performance of customer orders, revenue and profit against a target of a 10% increase from the previous quarter.
 - Area chart showing the revenue from the different categories of products over time.
@@ -217,21 +222,23 @@ The navigation bar provides page navigation buttons to move between the pages: '
 
 ![Product Detail page](Product_slicer_closed.png)
 
-
-**Stores Map**
+<!-- STORES MAP -->
+### **Stores Map**
 
 - Map visual showing locations of stores. Drill down capabiities through region, country, country region and store code. Year-to-date profit shown as a tooltip for each location.
 - Slicer to filter by country. Select all option is enabled.
 - Ability to drill through to the **Stores Drillthrough** page showing visuals for the selected country or country region.
 
-**Stores Drillthrough**
+<!-- STORES DRILLTHROUGH -->
+### **Stores Drillthrough**
 
 - Table of top 5 products by revenue showing product description, year-to-date profit, total orders and total revenue.
 - Column chart showing total orders by product category.
 - Gauges for year-to-date profit and revenue against a target of a 20% year-on-year increase.
 - Card visuals showing the currently selected store and country region the store is located in.
 
-**Stores tooltip page**
+<!-- STORES TOOLTIP -->
+### **Stores tooltip page**
 
 - Gauge visual showing the year-to-date profit for a selected region, country or country region.
 
