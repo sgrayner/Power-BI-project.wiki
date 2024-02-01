@@ -134,28 +134,33 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
 - ```10% Profit target = 1.1 * [Current Quarter Profits]```
 - ```10% Revenue target = 1.1 * [Current Quarter Revenue]```
 
-- ```20% Profit target =
+- ```
+  20% Profit target =
   VAR CurrentYearProfit = [Profit YTD]
   VAR PreviousYearProfit = CALCULATE([Profit YTD], DATEADD(Dates[Date], -1, YEAR))
   RETURN
   IF(ISBLANK(PreviousYearProfit), BLANK(), PreviousYearProfit*1.2)```
 
-- ```20% Revenue target = 
+- ```
+  20% Revenue target = 
   VAR PreviousYearRevenue = CALCULATE([Revenue YTD], SAMEPERIODLASTYEAR(Dates[Date]))
   RETURN
   IF(ISBLANK(PreviousYearRevenue), BLANK(), PreviousYearRevenue*1.2)```
 
-- ```Top Revenue Customer Name = 
+- ```
+  Top Revenue Customer Name = 
   CALCULATE(
   VALUES('Customers'[Full Name]),
   TOPN(1, 'Customers', [Revenue per Customer], DESC))```
 
-- ```Top Customer Revenue = 
+- ```
+  Top Customer Revenue = 
   CALCULATE(
   SUMX('Orders', 'Orders'[Product Quantity] * RELATED('Products'[Sale Price])),
   TOPN(1, 'Customers', [Revenue per Customer], DESC))```
 
-- ```Top Customer Orders = 
+- ```
+  Top Customer Orders = 
   CALCULATE(
   COUNT('Orders'[User ID]),
   TOPN(1, 'Customers', [Revenue per Customer], DESC))```
@@ -167,7 +172,9 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
 <!-- NAVIGATION BAR -->
 ### **Navigation bar**
 
-The navigation bar provides page navigation buttons to move between the pages: 'Executive Summary', 'Customer Detail', 'Product Detail' and 'Stores Map'. The 'Product Detail' page also contains a filter button which uses bookmark states to bring a filter pane onto the screen to allow the user to filter the page by country and product category. The 'Stores Drillthrough' page which is accessed from the 'Stores Map' page also contains a back button to allow the user to return back to the 'Stores Map' page.
+- Navigation buttons to move between the pages: 'Executive Summary', 'Customer Detail', 'Product Detail' and 'Stores Map'. 
+- The 'Product Detail' page contains a filter button which uses bookmark states to bring a filter pane onto the screen to allow the user to filter the page by country and product category. 
+- The 'Stores Drillthrough' page which is accessed from the 'Stores Map' page also contains a back button to allow the user to return back to the 'Stores Map' page.
 
 <!-- EXECUTIVE SUMMARY -->
 ### **Executive Summary**
