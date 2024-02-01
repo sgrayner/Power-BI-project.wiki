@@ -171,6 +171,7 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
 
 <!-- NAVIGATION BAR -->
 ### **Navigation bar**
+<img align="right" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Nav_bar.png" alt="Navigation bar" width="400"/>
 
 - Navigation buttons to move between the pages: 'Executive Summary', 'Customer Detail', 'Product Detail' and 'Stores Map'. 
 - The 'Product Detail' page contains a filter button which uses bookmark states to bring a filter pane onto the screen to allow the user to filter the page by country and product category. 
@@ -189,7 +190,8 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
 
 <img align="left" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Top10_table_setup.png" alt="Top 10 table setup" width="500"/>
 <img align="left" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/KPI_setup.png" alt="KPI setup" width="400"/>
-
+  
+<br clear="all"/> <!-- Clears the alignment of images -->
 ---
 
 ![Executive Summary page](https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Executive_summary_page.png)
@@ -210,15 +212,18 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
 - Product category donut chart cross filters with the country donut chart.
 
 <img align="left" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Line_chart_setup.png" alt="Line chart setup" width="400"/>
-<img align="left" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Table_setup.png" alt="Table setup" width="500"/> <br><br>
+<img align="left" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Table_setup.png" alt="Table setup" width="500"/>
 
+<br clear="all"/> <!-- Clears the alignment of images -->
+---
 
 ![Customer Detail page](https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Customer_detail_page.png)
 
 <!-- PRODUCT DETAIL -->
 ### **Product Detail**
 
-<img align="right" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Product_slicer_open.png" alt="Product slicer open" width="300"/> <br><br>
+<img align="right" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Product_slicer_open.png" alt="Product slicer open" width="300"/>
+
 - Gauge visuals showing current quarter performance of customer orders, revenue and profit against a target of a 10% increase from the previous quarter.
 - Area chart showing the revenue from the different categories of products over time.
 - Table of top 10 products by revenue. Including product description, revenue, number of customers, number of orders and profit per order.
@@ -226,6 +231,9 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
 - Created a slicer panel containing slicers for filtering by product category and by country. The panel can be opened and closed by action buttons which operate using bookmarks.
 - Added card visuals showing the current category and country filter selected from the slicer panel.
 - The scatter graph and table do not filter any other visuals on the page.
+
+<br clear="all"/> <!-- Clears the alignment of images -->
+---
 
 ![Product Detail page](https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Product_detail_page.png)
 
