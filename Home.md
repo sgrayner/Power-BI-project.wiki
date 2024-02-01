@@ -188,8 +188,9 @@ Date = CALENDAR(STARTOFYEAR(Orders[Order Date]), ENDOFYEAR(Orders[Shipping Date]
 - Interactions adjusted so that the bar chart and the table visuals do not filter the card visuals or KPIs.
 
 <img align="left" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Top10_table_setup.png" alt="Top 10 table setup" width="500"/>
-<img align="left" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/KPI_setup.png" alt="KPI setup" width="400"/> <br><br>
+<img align="left" src="https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/KPI_setup.png" alt="KPI setup" width="400"/>
 
+---
 
 ![Executive Summary page](https://github.com/sgrayner/Power-BI-project/blob/main/Report_images/Executive_summary_page.png)
 
