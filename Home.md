@@ -2,35 +2,6 @@
 ***
 ***
 
-## Contents
-
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#installation-instructions">Installation instructions</a>
-    </li>
-    <li>
-      <a href="#data-sources">Data sources</a>
-    </li>
-    <li><a href="#database-model">Database model</a></li>
-    <li><a href="#table-transformations">Table transformations</a></li>
-    <li><a href="#list-of-measures">List of measures</a></li>
-    <li><a href="#report-visuals">Report visuals</a>
-        <ul>
-        <li><a href="#navigation-bar">Navigation bar</a></li>
-        <li><a href="#executive-summary">Executive Summary page</a></li>
-        <li><a href="#customer-detail">Customer Detail page</a></li>
-        <li><a href="#product-detail">Product Detail page</a></li>
-        <li><a href="#stores-map">Stores Map page</a></li>
-        <li><a href="#stores-drillthrough">Stores Drillthrough page</a></li>
-        <li><a href="#stores-tooltip">Stores Tooltip page</a></li>
-        </ul>
-    </li>
-  </ol>
-</details>
-
-***
 <!-- INSTALLATION INSTRUCTIONS -->
 ## Installation instructions
 
